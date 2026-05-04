@@ -1,0 +1,38 @@
+# Core
+fastapi
+uvicorn[standard]
+python-multipart
+
+# DB & ORM
+sqlalchemy[asyncio]
+asyncpg
+alembic
+
+# Validation & Settings
+pydantic-settings
+pydantic[email]
+
+# Security
+PyJWT
+argon2-cffi
+passlib[argon2]
+
+# S3 Storage
+aioboto3
+
+# HTTP Client
+requests
+httpx
+
+# Testing
+pytest
+pytest-asyncio
+
+# ML Dependencies (optional - install separately for production)
+# whisperx
+# llama-cpp-python
+# numpy>=1.23
+# scikit-learn>=1.2
+# joblib>=1.2
+# torch
+# torchaudio

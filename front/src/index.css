@@ -1,0 +1,27 @@
+/* 1. В v4 это заменяет все старые @tailwind base/components/utilities */
+@import "tailwindcss";
+
+@theme {
+    /* 2. В v4 переменные темы определяются через CSS-переменные */
+    --font-sans: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    /* Добавляем ваш акцентный цвет */
+    --color-accent: #c26d45;
+
+    --color-background: theme("colors.white"); /* Фон самого "ползунка" */
+    --color-primary: theme(
+        "colors.accent"
+    ); /* Цвет переключателя в состоянии "включено" */
+    --color-input: theme(
+        "colors.stone.200"
+    ); /* Цвет переключателя в состоянии "выключено" */
+    --color-ring: theme("colors.stone.400");
+}
+
+@layer base {
+    body {
+        /* Теперь bg-stone-100 будет распознан, так как @import подгрузил стандартную тему */
+        @apply bg-stone-100 font-sans text-stone-800;
+    }
+}

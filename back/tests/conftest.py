@@ -1,17 +1,18 @@
 import asyncio
+from collections.abc import AsyncGenerator
+
 import pytest
-from typing import AsyncGenerator
-from httpx import AsyncClient, ASGITransport
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
-from app.main import app
-from app.db.session import Base, get_db
 from app.core.config import settings
+from app.db.session import Base, get_db
+from app.main import app
 
 # Используем NullPool для тестов, чтобы избежать конфликтов соединений
 engine = create_async_engine(
-    settings.DATABASE_URL, 
+    settings.DATABASE_URL,
     echo=False,
     poolclass=NullPool
 )

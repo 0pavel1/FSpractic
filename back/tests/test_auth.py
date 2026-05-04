@@ -1,6 +1,7 @@
 import pytest
 from httpx import AsyncClient
 
+
 @pytest.mark.asyncio
 async def test_auth_flow(client: AsyncClient):
     # 1. Register
@@ -28,7 +29,7 @@ async def test_auth_flow(client: AsyncClient):
     # 3. Get Me
     access_token = tokens["access_token"]
     response = await client.get(
-        "/api/v1/auth/me", 
+        "/api/v1/auth/me",
         headers={"Authorization": f"Bearer {access_token}"}
     )
     assert response.status_code == 200

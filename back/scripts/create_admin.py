@@ -1,13 +1,3 @@
-"""
-Script для создания начального admin пользователя.
-
-Usage:
-    python scripts/create_admin.py
-
-Скрипт создаёт пользователя admin@example.com с паролем Admin123!
-и назначает роль ADMIN.
-"""
-
 import asyncio
 import sys
 from pathlib import Path
@@ -16,21 +6,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from app.core.config import settings
+from app.db.session import AsyncSessionLocal
 from app.core.constants import UserRole
 from app.core.security import get_password_hash
-from app.models.meeting import Meeting  # noqa: F401 - нужен для разрешения связей
+from app.models.meeting import Meeting  # noqa: F401
 from app.models.user import User
 
 
 async def create_admin_user():
     """Создаёт admin пользователя если он не существует."""
-
-    # Создаем движок и сессию
-    engine = create_async_engine(settings.DATABASE_URL, echo=True)
-    AsyncSessionLocal = async_sessionmaker(bind=engine, class_=AsyncSession)
 
     admin_email = "admin@example.com"
     admin_password = "Admin123!"

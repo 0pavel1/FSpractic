@@ -10,7 +10,6 @@ from sqlalchemy import select
 # Добавляем путь к приложению
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app.core.config import settings
 from app.db.session import AsyncSessionLocal
 from app.models.meeting import Meeting, MeetingStatus
 from app.models.user import User
@@ -28,29 +27,46 @@ async def generate_mock_meetings():
 
         print(f"Generating 50 meetings for user: {user.email}")
 
-        statuses = [MeetingStatus.COMPLETED, MeetingStatus.PROCESSING, MeetingStatus.PENDING, MeetingStatus.FAILED]
+        statuses = [
+            MeetingStatus.COMPLETED,
+            MeetingStatus.PROCESSING,
+            MeetingStatus.PENDING,
+            MeetingStatus.FAILED,
+        ]
         titles = [
-            "Weekly Sync", "Project X Kickoff", "Budget Review", "Tech Talk: FastAPI",
-            "Design Brainstorm", "Customer Feedback Session", "HR Interview", "1-on-1 with Manager",
-            "Marketing Strategy", "Sprint Planning", "Retrospective", "Architecture Review"
+            "Weekly Sync",
+            "Project X Kickoff",
+            "Budget Review",
+            "Tech Talk: FastAPI",
+            "Design Brainstorm",
+            "Customer Feedback Session",
+            "HR Interview",
+            "1-on-1 with Manager",
+            "Marketing Strategy",
+            "Sprint Planning",
+            "Retrospective",
+            "Architecture Review",
         ]
 
         for i in range(50):
-            created_at = datetime.now(timezone.utc) - timedelta(days=random.randint(0, 30), hours=random.randint(0, 23))
+            created_at = datetime.now(timezone.utc) - timedelta(
+                days=random.randint(0, 30), hours=random.randint(0, 23)
+            )
             meeting = Meeting(
                 id=uuid.uuid4(),
                 user_id=user.id,
-                title=f"{random.choice(titles)} #{i+1}",
-                summary=f"This is a mock summary for meeting number {i+1}.",
+                title=f"{random.choice(titles)} #{i + 1}",
+                summary=f"This is a mock summary for meeting number {i + 1}.",
                 status=random.choice(statuses),
                 audio_url=f"mock/audio_{i}.mp3",
                 is_public=random.choice([True, False]),
-                created_at=created_at
+                created_at=created_at,
             )
             session.add(meeting)
 
         await session.commit()
         print("Successfully generated 50 mock meetings.")
+
 
 if __name__ == "__main__":
     asyncio.run(generate_mock_meetings())

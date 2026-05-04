@@ -7,9 +7,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from sqlalchemy import select
 
-from app.db.session import AsyncSessionLocal
 from app.core.constants import UserRole
 from app.core.security import get_password_hash
+from app.db.session import AsyncSessionLocal
 from app.models.meeting import Meeting  # noqa: F401
 from app.models.user import User
 
